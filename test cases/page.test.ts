@@ -42,7 +42,7 @@ test.describe("login page full funcnalities check",()=>{
     })
 
 test("check and uncheck working check",async({page})=>{
-const consolelog=await page.waitForEvent("console",(msg)=>msg.type() === "log");
+const consolelog= page.waitForEvent("console",(msg)=>msg.type() === "log");
 
 await page.locator('input[name="hobby"][value="Gym"]').check()
 await page.locator('input[name="hobby"][value="Cricket"]').check()
@@ -51,7 +51,7 @@ await page.locator('input[name="hobby"][value="Cricket"]').uncheck()
 
 await page.getByRole("button",{name:"Login"}).click();
 
-const consolemessage=await consolelog
+const consolemessage=await consolelog;
 const logged=await consolemessage.args()[0].jsonValue();
 
 expect(logged.hobby).toEqual(["Gym"])
